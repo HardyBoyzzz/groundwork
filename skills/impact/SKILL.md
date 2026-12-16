@@ -1,42 +1,35 @@
 ---
 name: impact
-description: Read-only impact analysis that maps what a change touches, what could break, caching and rate-limit risks, failure boundaries, and rollback plans — from a description, spec, issue, or branch. Use when the user asks for the impact or risk of a change.
+description: Read-only impact analysis that maps what a change touches, what could break, caching and rate-limit risks, failure boundaries, and rollback plans — from a description, spec, issue, or branch. Runs the code sweep in an `impact-analyst` subagent so file dumps stay out of the main session. Use when the user asks for the impact or risk of a change.
 ---
 
-# Impact (Advanced)
+# Impact (Subagent Sweep)
 
 Map what a change touches and what it could break by reading the code, not by guessing. Read-only: don't modify code, data, or external systems.
 
-## Locate the Change
+The sweep runs in the **`impact-analyst` subagent**, so the main session gets the report, not the hundreds of lines of code it read to get there. The trace checklist lives in [references/trace.md](references/trace.md); the report format in [references/report_template.md](references/report_template.md).
 
-The change can be a description, a spec, an issue, or a branch/diff. Fetch issues through an available connector or CLI; diff a branch against its base. Find the code it will modify with available code search (symbols, routes, commands, tables, configs).
+## Step 1: Pin Down the Change
 
-## Trace Outward
+1. Identify the change: a description, a spec, an issue, or a branch/diff.
+2. **Fetch issues yourself** through an available connector or CLI, and pass the issue text along. The subagent may not have your connectors.
+3. For a branch, name the branch and its base.
+4. If the change is too vague to locate in code, ask one question before delegating.
 
-From each touched spot, follow what depends on it:
+## Step 2: Delegate to the Subagent
 
-- **Callers and dependents** — what imports, calls, renders, queries, or schedules the touched code: routes, jobs, CLIs, UI, scripts.
-- **Data & Schema** — schema changes, migrations, backfills, writes to existing records. Anything that changes or deletes existing data is the hardest to undo.
-- **Contracts** — API and response shapes, exports and file formats, events and webhooks, CLI flags, env vars, config, URLs.
-- **Data Lifecycle & Caching** — does the change invalidate server caches, break ISR revalidation cycles, trigger cache stampedes, or alter data freshness contracts?
-- **Rate-Limits & Upstream Quotas** — does the change increase fan-out to external/free APIs, trigger IP throttling, or increase database connection overhead?
-- **Failure Boundaries & Degradation** — if the modified component fails, does it degrade gracefully (e.g. cached fallback, boundary toast) or cascade into a white-screen crash for neighboring features?
-- **Untested neighbors** — behavior sharing code with the change that no test exercises; check what tests actually call, not file names.
-- **Outside the repo** — external services, cost, permissions, deploy or migration order, feature flags.
+Invoke the `impact-analyst` subagent with a prompt containing:
 
-Stop at boundaries the change can't reach, and say where you stopped.
+- the change: spec path, issue text, branch and base, or the description as the user gave it
+- the absolute path to this skill's `references/trace.md`
+- the project root
 
-## Report
+**No subagent available** (e.g. Antigravity, or `impact-analyst` isn't installed): run the trace yourself from `trace.md`.
 
-Use [references/report_template.md](references/report_template.md). Mark every item **confirmed** (file and line or symbol) or **inferred** (with the reason); list what you couldn't check.
+## Step 3: Present and Save
 
-Lead with the size and the one item that drives it, then:
-
-- **Rollback plan** — how to undo the change, and what can't be undone (data writes, published contracts).
-- **Failure & Cache Risks** — specific caching, rate-limit, and cascading failure warnings.
-- **Spec feed** — at-risk behaviors the spec's verification section should cover, ready to paste.
-- **Next step** — build directly, write a spec first, split into issues, or add tests for untested neighbors first.
-
-Present in chat and offer to save as `impact_<name>.md` per [shared/planning-config.md](../shared/planning-config.md).
+1. Present the report in chat: size and the item that drives it first, then the rollback plan and top risks.
+2. Offer to save as `impact_<name>.md` per [shared/planning-config.md](../shared/planning-config.md). Never overwrite; version the name.
+3. If a spec exists, offer to paste the **Spec feed** rows into its verification section.
 
 Done means every touched area is confirmed with a code reference or labeled inferred, and the gaps are listed.

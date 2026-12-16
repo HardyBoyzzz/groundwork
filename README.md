@@ -28,7 +28,7 @@ clarify ──→ shape ──→ blueprint ──→ stress-test ──→ back
 | `/blueprint` | "write a spec / PRD" | `blueprint_<name>.md` or `prd_<name>.md` |
 | `/stress-test` | "pressure-test this spec" | `spec_review_<name>.md` / `idea_review_<name>.md` (independent subagent review) |
 | `/backlog` | "turn this spec into issues" | GitHub / Linear / Jira issues |
-| `/impact` | "what's the impact of this change?" | `impact_<name>.md` + rollback plan |
+| `/impact` | "what's the impact of this change?" | `impact_<name>.md` + rollback plan (code sweep in a subagent) |
 | `/debrief` | "what did we learn?" | `debrief_<name>.md` + updated artifacts |
 
 ## Design Principles
@@ -45,7 +45,7 @@ clarify ──→ shape ──→ blueprint ──→ stress-test ──→ back
 - **Spec pressure-testing** — `/stress-test` audits a blueprint for gaps, contradictions, and untestable claims before issues are cut, in a fresh-context `stress-tester` subagent so the reviewer doesn't share the author's blind spots
 - **Product mode** — a PRD path with metrics, rollout, and sign-offs alongside engineering blueprints
 - **Jira support** — epics, stories, subtasks, and spikes, not just GitHub/Linear
-- **Impact with rollback** — `/impact` maps what a change touches and writes the rollback plan, feeding verification rows back into the blueprint
+- **Impact with rollback** — `/impact` maps what a change touches and writes the rollback plan, feeding verification rows back into the blueprint; the code sweep runs in an `impact-analyst` subagent so it doesn't flood your session
 - **Debriefs** — closes the loop; lessons update the templates themselves
 - **Shared config** — one `skills/shared/planning-config.md` drives folders, naming, tracker, and labels
 - **Orchestrator** — `/groundwork` sizes the work and routes the chain
@@ -90,7 +90,7 @@ These copy the skills into `~/.gemini/config/skills` (global, all projects). To 
 ```
 skills/         one folder per skill: SKILL.md + references/
                 plus shared/planning-config.md — folders, naming, tracker, labels
-agents/         Claude Code subagents (stress-tester), installed to ~/.claude/agents
+agents/         Claude Code subagents (stress-tester, impact-analyst), installed to ~/.claude/agents
 examples/       a sample chain: idea → blueprint → backlog item
 docs/           how the system works
 ```
