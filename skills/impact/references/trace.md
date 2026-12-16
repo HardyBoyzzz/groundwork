@@ -4,7 +4,7 @@ Single source of truth for the impact trace. Used by the `impact-analyst` subage
 
 ## Locate the Change
 
-The change can be a description, a spec, an issue, or a branch/diff. Diff a branch against its base. Find the code it will modify with code search (symbols, routes, commands, tables, configs).
+The change can be a description, a spec, an issue, or a branch/diff (diffed against its base by the `impact` skill before delegating). Find the code it will modify with code search (symbols, routes, commands, tables, configs).
 
 ## Trace Outward
 

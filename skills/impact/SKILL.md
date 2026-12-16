@@ -13,14 +13,17 @@ The sweep runs in the **`impact-analyst` subagent**, so the main session gets th
 
 1. Identify the change: a description, a spec, an issue, or a branch/diff.
 2. **Fetch issues yourself** through an available connector or CLI, and pass the issue text along. The subagent may not have your connectors.
-3. For a branch, name the branch and its base.
+3. **For a branch, compute the diff yourself** — the subagent has no shell:
+   - `git diff --stat <base>...<branch>` and `git log --oneline <base>..<branch>`
+   - the full `git diff <base>...<branch>`: inline if it's a few hundred lines or less; otherwise write it to a file in your temp/scratch directory (never inside the repo) and pass the path
+   - which ref the working tree has checked out, so the subagent knows whether the files it reads are before or after the change
 4. If the change is too vague to locate in code, ask one question before delegating.
 
 ## Step 2: Delegate to the Subagent
 
 Invoke the `impact-analyst` subagent with a prompt containing:
 
-- the change: spec path, issue text, branch and base, or the description as the user gave it
+- the change: spec path, issue text, the branch diff from Step 1, or the description as the user gave it
 - the absolute path to this skill's `references/trace.md`
 - the project root
 
