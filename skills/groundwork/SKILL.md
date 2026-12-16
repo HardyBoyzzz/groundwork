@@ -28,7 +28,7 @@ When unsure between two sizes, ask one question that disambiguates ("does this c
 ## Step 3: Track & Build with AI Scrum Team
 
 - Keep the chain visible: after each artifact is produced, name what exists now (e.g. "idea &rarr; spec ✓") and the next step.
-- When reaching the **Build Phase**, hand off backlog items to the **AI Scrum Team** (`C:\Users\harshah\Documents\agent-platform\ai-scrum-team`):
+- When reaching the **Build Phase**, hand off backlog items to the **AI Scrum Team** (engine root resolved per [shared/planning-config.md](../shared/planning-config.md); `engine/...` commands run from there):
   1. **PLAN:** Architect role converts backlog issues into strict Task Contracts (`docs/tasks/T-XXXX-XX.json`) and runs `python engine/loop.py plan --task T-XXXX-XX`.
   2. **EXECUTE:** Developer roles (`fullstack-developer`, `frontend-developer`, etc.) implement changes strictly within `scope.paths`.
   3. **VERIFY:** QA Engineer executes checks and records mechanical exit codes and artifact hashes via `python engine/evidence.py run`.
