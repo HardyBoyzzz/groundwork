@@ -80,6 +80,19 @@ cd groundwork
 
 These copy the skills into `~/.gemini/config/skills` (global, all projects). To scope Groundwork to one project instead, copy `skills/*` into `<project>/.agents/skills/`. Antigravity also offers "Bring over my setup from other Agentic Developer Tools" during onboarding, which can import the skills from your Claude Code setup directly.
 
+### Point Groundwork at ai-scrum-team (optional)
+
+The build phase hands work to `ai-scrum-team`. Tell Groundwork where your copy lives:
+
+```bash
+export AI_SCRUM_TEAM_HOME="$HOME/path/to/ai-scrum-team"                          # macOS/Linux (add to your shell profile)
+```
+```powershell
+[Environment]::SetEnvironmentVariable("AI_SCRUM_TEAM_HOME", "C:\path\to\ai-scrum-team", "User")   # Windows
+```
+
+Without it, Groundwork checks the project's `AGENTS.md` / `CLAUDE.md` for an `ai-scrum-team:` path, then asks once.
+
 ### Verify
 
 - Claude Code: start a session and type `/shape` or say "I have an idea"

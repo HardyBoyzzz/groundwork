@@ -8,7 +8,12 @@ All skills read this file first. Change values here once; every skill follows.
 - Never overwrite an existing artifact — pick a distinct name or version the filename
 
 ## Execution Engine (Build Phase)
-- Engine: `ai-scrum-team` (Canonical: `C:\Users\harshah\Documents\agent-platform\ai-scrum-team`)
+- Engine: `ai-scrum-team`
+- Engine root — resolve in this order, never hardcode a machine path in a skill or artifact:
+  1. The `AI_SCRUM_TEAM_HOME` environment variable
+  2. An `ai-scrum-team:` path declared in the project's `AGENTS.md` or `CLAUDE.md`
+  3. Ask the user once, then suggest they set `AI_SCRUM_TEAM_HOME` so it isn't asked again
+- Engine commands written as `engine/...` (e.g. `python engine/loop.py`) run from the engine root
 - Task contracts path: `docs/tasks/T-XXXX-XX.json`
 - Evidence records path: `evidence/`
 - Execution cycle: `PLAN` (Architect) &rarr; `EXECUTE` (Developer) &rarr; `VERIFY` (QA / `evidence.py`) &rarr; `CLOSE` (Reviewer / `close_gate.py`)
