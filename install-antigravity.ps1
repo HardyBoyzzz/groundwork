@@ -1,4 +1,5 @@
 # Groundwork installer — Google Antigravity (Windows PowerShell)
+# Skills only: agents/ holds Claude Code subagents; stress-test falls back to a same-context review here.
 # Skills are the same open SKILL.md format; Antigravity reads them from %USERPROFILE%\.gemini\config\skills
 
 $Src = Split-Path -Parent $MyInvocation.MyCommand.Path

@@ -12,7 +12,7 @@ Thanks for improving the planning skills.
 
 1. Every skill folder has a `SKILL.md` with `name` and `description` frontmatter. The description is the trigger — include the phrases a user would actually say.
 2. Templates live in `references/`, are referenced from the SKILL.md, and stay concise.
-3. Skills read `shared/planning-config.md` — don't hardcode folders, naming, or tracker defaults in a skill.
+3. Skills read `skills/shared/planning-config.md` — don't hardcode folders, naming, or tracker defaults in a skill.
 4. Artifacts never overwrite; version the filename.
 5. Every spec-class skill must require a verification section.
 
